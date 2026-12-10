@@ -5307,15 +5307,23 @@ function drawSpace(g, withStars) {
 }
 // the same space behind the glass sidebar (window px): same colour, same star density, fixed seeded stars (not re-randomised per frame)
 function drawSpaceUnder(g) {
-  if (!(window.__gx && window.__gx.under && g.canvas)) return;
-  window.__gx.under(g.canvas, (bc, e) => {
-    bc.fillStyle = SPACE; bc.fillRect(0, 0, e.W, e.H);
-    const n = Math.round(STARS.length * e.W * e.H / Math.max(1, e.w * e.h));
-    let s = 11; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    for (let i = 0; i < n; i++) { const x = r() * e.W, y = r() * e.H, rad = 0.45 + 0.9 * r() * r(), a = 0.18 + 0.5 * r();
-      bc.globalAlpha = a; bc.fillStyle = '#dbe7ff'; bc.beginPath(); bc.arc(x, y, rad, 0, 6.2832); bc.fill(); }
-    bc.globalAlpha = 1;
-  });
+  // this sim's canvases are #orbit and #energy, not #scene, so the shell's __gx.under never fires: paint #gx-bleed directly
+  // from the orbit view (as 1.1 does), only on wide layouts with the panel shown; cached on the window size
+  if (!g.canvas || g.canvas.id !== 'orbit') return;
+  const bl = document.getElementById('gx-bleed'), sh = document.getElementById('shell');
+  if (!bl || !matchMedia('(min-width:1001px)').matches || (sh && sh.classList.contains('shell-max'))) return;
+  const W = innerWidth, H = innerHeight, k = Math.min(2, window.devicePixelRatio || 1), key = W + 'x' + H + '|' + k;
+  if (drawSpaceUnder.key === key) return;
+  const rc = g.canvas.getBoundingClientRect(); if (rc.width < 2) return;
+  drawSpaceUnder.key = key;
+  bl.width = Math.round(W * k); bl.height = Math.round(H * k);
+  const bc = bl.getContext('2d'); bc.setTransform(k, 0, 0, k, 0, 0);
+  bc.fillStyle = SPACE; bc.fillRect(0, 0, W, H);
+  const n = Math.round(STARS.length * W * H / Math.max(1, rc.width * rc.height));
+  let s = 11; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < n; i++) { const x = r() * W, y = r() * H, rad = 0.45 + 0.9 * r() * r(), a = 0.18 + 0.5 * r();
+    bc.globalAlpha = a; bc.fillStyle = '#dbe7ff'; bc.beginPath(); bc.arc(x, y, rad, 0, 6.2832); bc.fill(); }
+  bc.globalAlpha = 1;
 }
 function drawSun(g, x, y, r, flare) {
   const c = g.ctx; if (!c) return;
