@@ -35,7 +35,7 @@ build's own article.
 |---|---|---|
 | Wiki golden set: 15 wiki articles, live on stage | 20 (21 levels) | 20–24 Nov |
 | QuantSim classical mechanics (graduate); also in `../Fermi_QuantSim_Mechanics_sims/`, whose Pages links stay | 20 | 9–10 Dec |
-| Da Vinci lab demo sims (one is the swing's alternative version) | 9 | 4–9 Dec |
+| Da Vinci lab demo sims (one is the swing's alternative version; Escape Velocity dropped, it was made for a modern physics course) | 8 | 4–9 Dec |
 | Sim builder farm run, one-call design planner, HS and UG courses | 25 | 12 Dec |
 
 Not filed: builds from the older planner (11 Dec day batch, 11 Dec farm test, November pilots), which are below the bar and
